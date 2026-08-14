@@ -229,11 +229,13 @@ public abstract class ClusterTestHarness {
     startBrokersConcurrently(numBrokers);
 
     brokerList =
-        TestUtils.getBrokerListStrFromServers(
-            JavaConverters.asScalaBuffer(servers), getBrokerSecurityProtocol());
+        TestUtils.bootstrapServers(
+            JavaConverters.asScalaBuffer(servers),
+            ListenerName.forSecurityProtocol(getBrokerSecurityProtocol()));
     plaintextBrokerList =
-        TestUtils.getBrokerListStrFromServers(
-            JavaConverters.asScalaBuffer(servers), SecurityProtocol.PLAINTEXT);
+        TestUtils.bootstrapServers(
+            JavaConverters.asScalaBuffer(servers),
+            ListenerName.forSecurityProtocol(SecurityProtocol.PLAINTEXT));
 
     setupAcls();
     if (withSchemaRegistry) {
@@ -256,8 +258,9 @@ public abstract class ClusterTestHarness {
     String broker =
         SecurityProtocol.PLAINTEXT.name
             + "://"
-            + TestUtils.getBrokerListStrFromServers(
-                JavaConverters.asScalaBuffer(servers), SecurityProtocol.PLAINTEXT);
+            + TestUtils.bootstrapServers(
+                JavaConverters.asScalaBuffer(servers),
+                ListenerName.forSecurityProtocol(SecurityProtocol.PLAINTEXT));
     schemaRegProperties.put(SchemaRegistryConfig.KAFKASTORE_BOOTSTRAP_SERVERS_CONFIG, broker);
     schemaRegConnect = String.format("http://localhost:%d", schemaRegPort);
 
@@ -320,8 +323,8 @@ public abstract class ClusterTestHarness {
    * @return bootstrap servers string
    */
   public String getBootstrapServers(SecurityProtocol securityProtocol) {
-    return TestUtils.getBrokerListStrFromServers(
-        JavaConverters.asScalaBuffer(servers), securityProtocol);
+    return TestUtils.bootstrapServers(
+        JavaConverters.asScalaBuffer(servers), ListenerName.forSecurityProtocol(securityProtocol));
   }
 
   /**
