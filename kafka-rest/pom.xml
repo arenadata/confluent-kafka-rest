@@ -7,7 +7,7 @@
     <parent>
         <groupId>io.confluent</groupId>
         <artifactId>kafka-rest-parent</artifactId>
-        <version>8.3.1-350</version>
+        <version>8.3.1.1-4.1.0.0</version>
     </parent>
 
     <artifactId>kafka-rest</artifactId>
@@ -18,10 +18,6 @@
         produce and consume messages, view the state of the cluster, and perform administrative
         actions without using the native Kafka protocol or clients.
     </description>
-
-    <properties>
-        <io.confluent.schema-registry.version>8.3.1-201</io.confluent.schema-registry.version>
-    </properties>
 
     <dependencies>
         <dependency>
